@@ -1,0 +1,28 @@
+﻿@model HospitalManagement.Core.Entities.Doctor
+
+<h2>Create Doctor</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="FullName" class="form-label"></label>
+        <input asp-for="FullName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Specialization" class="form-label"></label>
+        <input asp-for="Specialization" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="HospitalId" class="form-label">Hospital</label>
+        <select asp-for="HospitalId" asp-items="ViewBag.Hospitals" class="form-select">
+            <option value="">-- Select Hospital --</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DepartmentId" class="form-label">Department</label>
+        <select asp-for="DepartmentId" asp-items="ViewBag.Departments" class="form-select">
+            <option value="">-- Select Department --</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-success">Create</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
